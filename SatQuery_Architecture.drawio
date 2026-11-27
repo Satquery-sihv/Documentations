@@ -1,0 +1,289 @@
+<mxfile host="app.diagrams.net" modified="2026-11-17T08:35:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="satquery-architecture" name="SatQuery System Architecture">
+    <mxGraphModel dx="1422" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title_banner" value="SatQuery: AI-Driven Multi-Agent Remote Sensing &amp; Vision-Language Architecture" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#334155;strokeWidth=2;fontColor=#ffffff;fontSize=20;fontStyle=1;align=center;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1560" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ================= LAYER 1: CLIENT & PRESENTATION ================= -->
+        <mxCell id="layer1_group" value="1. Presentation &amp; Client Layer (Interactive Geospatial Dashboard)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f0f9ff;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontStyle=1;fontSize=13;startSize=30;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1560" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1_user" value="End User&#xa;(Researcher, Agronomist,&#xa;Urban Planner)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontColor=#0f172a;fontStyle=1;fillColor=#bae6fd;strokeColor=#0284c7;" vertex="1" parent="layer1_group">
+          <mxGeometry x="40" y="45" width="40" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1_nl_input" value="&lt;b&gt;Natural Language Query Interface&lt;/b&gt;&lt;br/&gt;&lt;font color='#475569' style='font-size:11px'&gt;Prompt input, temporal selectors,&#xa;AOI bounding box drawer&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer1_group">
+          <mxGeometry x="150" y="47" width="240" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1_mapbox" value="&lt;b&gt;Mapbox GL / Deck.gl Map Canvas&lt;/b&gt;&lt;br/&gt;&lt;font color='#475569' style='font-size:11px'&gt;Interactive multi-band imagery tiles,&#xa;NDVI / False-color raster overlays&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer1_group">
+          <mxGeometry x="450" y="47" width="260" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1_change_vis" value="&lt;b&gt;Temporal Change &amp; Grounding View&lt;/b&gt;&lt;br/&gt;&lt;font color='#475569' style='font-size:11px'&gt;Pixel-level heatmap, Bounding box grounding,&#xa;Before/After swipe comparison&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer1_group">
+          <mxGeometry x="770" y="47" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1_report_view" value="&lt;b&gt;Synthesis &amp; Export Center&lt;/b&gt;&lt;br/&gt;&lt;font color='#475569' style='font-size:11px'&gt;Automated PDF reports, Markdown narratives,&#xa;GeoTIFF / GeoJSON export downloads&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#38bdf8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer1_group">
+          <mxGeometry x="1100" y="47" width="260" height="75" as="geometry" />
+        </mxCell>
+
+
+        <!-- ================= LAYER 2: API GATEWAY & DISPATCH ================= -->
+        <mxCell id="layer2_group" value="2. API Gateway &amp; Orchestration Routing (FastAPI &amp; Asynchronous Task Broker)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;fontColor=#334155;fontStyle=1;fontSize=13;startSize=30;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="1560" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2_gateway" value="&lt;b&gt;FastAPI Gateway&lt;/b&gt;&lt;br/&gt;&lt;font color='#64748b' style='font-size:11px'&gt;REST &amp; WebSocket Endpoints&#xa;Auth, Rate Limiting, Request Validation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer2_group">
+          <mxGeometry x="150" y="42" width="260" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2_queue" value="&lt;b&gt;Async Task Queue &amp; Event Bus&lt;/b&gt;&lt;br/&gt;&lt;font color='#64748b' style='font-size:11px'&gt;Redis / Celery Agent Task Distribution&#xa;Job Status &amp; Streamed Status Events&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;fontColor=#0f172a;fontSize=12;shadow=1;" vertex="1" parent="layer2_group">
+          <mxGeometry x="600" y="42" width="310" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l2_security" value="&lt;b&gt;Guardrails &amp; Fact-Check Gate&lt;/b&gt;&lt;br/&gt;&lt;font color='#64748b' style='font-size:11px'&gt;Input sanitization, Physical impossibility filter,&#xa;Prompt injection defense&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f43f5e;strokeWidth=1.5;fontColor=#9f1239;fontSize=12;shadow=1;" vertex="1" parent="layer2_group">
+          <mxGeometry x="1100" y="42" width="280" height="60" as="geometry" />
+        </mxCell>
+
+
+        <!-- ================= LAYER 3: MULTI-AGENT ORCHESTRATION ================= -->
+        <mxCell id="layer3_group" value="3. Multi-Agent Orchestration Layer (LangChain / LangGraph &amp; Claude 3.5 Sonnet / Reasoning Engines)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontColor=#065f46;fontStyle=1;fontSize=13;startSize=30;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="1560" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3_agent1" value="&lt;b&gt;1. Query Planner Agent&lt;/b&gt;&lt;br/&gt;&lt;hr style='margin:4px 0;'/&gt;&lt;font color='#065f46' style='font-size:11px'&gt;• Intent parsing &amp; decomposition&lt;br/&gt;• Spatial extent (AOI bbox extraction)&lt;br/&gt;• Temporal range [t_start, t_end]&lt;br/&gt;• Spectral index &amp; metric selection&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;strokeWidth=1.8;fontColor=#064e3b;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer3_group">
+          <mxGeometry x="30" y="42" width="270" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3_agent2" value="&lt;b&gt;2. Data Fetcher Agent&lt;/b&gt;&lt;br/&gt;&lt;hr style='margin:4px 0;'/&gt;&lt;font color='#065f46' style='font-size:11px'&gt;• Multi-catalog query construction&lt;br/&gt;• STAC API search &amp; pagination&lt;br/&gt;• Cloud coverage filtering (&lt;15%)&lt;br/&gt;• Tile ingestion pipeline trigger&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;strokeWidth=1.8;fontColor=#064e3b;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer3_group">
+          <mxGeometry x="335" y="42" width="270" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3_agent3" value="&lt;b&gt;3. RAG &amp; Index Manager&lt;/b&gt;&lt;br/&gt;&lt;hr style='margin:4px 0;'/&gt;&lt;font color='#065f46' style='font-size:11px'&gt;• Embed query with RS-CLIP&lt;br/&gt;• Retrieve similar past scenes &amp; cases&lt;br/&gt;• Spatial-temporal hybrid search&lt;br/&gt;• Context injection into reasoning chain&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;strokeWidth=1.8;fontColor=#064e3b;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer3_group">
+          <mxGeometry x="640" y="42" width="270" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3_agent4" value="&lt;b&gt;4. Geospatial Analysis Agent&lt;/b&gt;&lt;br/&gt;&lt;hr style='margin:4px 0;'/&gt;&lt;font color='#065f46' style='font-size:11px'&gt;• Compute NDVI, NDWI, NDBI rasters&lt;br/&gt;• Bi-temporal change differencing&lt;br/&gt;• Quantitative area calculation (km²)&lt;br/&gt;• Land cover class masking&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;strokeWidth=1.8;fontColor=#064e3b;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer3_group">
+          <mxGeometry x="945" y="42" width="275" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l3_agent5" value="&lt;b&gt;5. Reasoning &amp; Synthesis Agent&lt;/b&gt;&lt;br/&gt;&lt;hr style='margin:4px 0;'/&gt;&lt;font color='#065f46' style='font-size:11px'&gt;• Multi-modal evidence synthesis&lt;br/&gt;• Grounded text narrative generation&lt;br/&gt;• Hallucination &amp; confidence check&lt;br/&gt;• Structured report compilation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#10b981;strokeWidth=1.8;fontColor=#064e3b;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer3_group">
+          <mxGeometry x="1255" y="42" width="275" height="118" as="geometry" />
+        </mxCell>
+
+
+        <!-- ================= LAYER 4: VISION-LANGUAGE & TEMPORAL AI ================= -->
+        <mxCell id="layer4_group" value="4. Vision-Language &amp; Temporal Intelligence Core (Domain-Specific Remote Sensing Foundation Models)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#9333ea;strokeWidth=2;fontColor=#581c87;fontStyle=1;fontSize=13;startSize=30;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="630" width="1560" height="230" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-box 4A: Preprocessing & Spectral -->
+        <mxCell id="l4_spectral_box" value="&lt;b&gt;Multi-Spectral ViT Encoder&lt;/b&gt;&lt;br/&gt;&lt;font color='#581c87' style='font-size:11px'&gt;Sentinel-2 (13 Bands: Visible, RE, NIR, SWIR)&lt;br/&gt;• Band grouping &amp; wavelength projection&lt;br/&gt;• Multi-resolution patch embedding (10m/20m/60m)&lt;br/&gt;• Hierarchical token pyramid (Pixel → Scene)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c084fc;strokeWidth=1.5;fontColor=#3b0764;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer4_group">
+          <mxGeometry x="30" y="45" width="340" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-box 4B: Temporal Transformer Engine -->
+        <mxCell id="l4_temporal_box" value="&lt;b&gt;Multi-Temporal Transformer Engine&lt;/b&gt;&lt;br/&gt;&lt;font color='#581c87' style='font-size:11px'&gt;&lt;i&gt;SatQuery Core Innovation (Addressing the Temporal Void)&lt;/i&gt;&lt;br/&gt;• Time-series token alignment (t₁, t₂, ... tₙ)&lt;br/&gt;• Cross-attention across timestamps&lt;br/&gt;• Phenological &amp; seasonal normalization&lt;br/&gt;• Latent change-representation vectors&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7e22ce;strokeWidth=2;fontColor=#3b0764;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer4_group">
+          <mxGeometry x="410" y="45" width="350" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-box 4C: Cross-Modal Alignment -->
+        <mxCell id="l4_qformer_box" value="&lt;b&gt;Cross-Modal Alignment (Q-Former / Adapter)&lt;/b&gt;&lt;br/&gt;&lt;font color='#581c87' style='font-size:11px'&gt;• Multi-scale Visual-to-Language Projection&lt;br/&gt;• Remote Sensing Instruction Tuning (RSGPT-extended)&lt;br/&gt;• Geospatial Task-Specific Prompt Embeddings&lt;br/&gt;• Continuous Regression Head (NDVI / km² / %)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c084fc;strokeWidth=1.5;fontColor=#3b0764;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer4_group">
+          <mxGeometry x="800" y="45" width="340" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-box 4D: Spatial Grounding & Verification -->
+        <mxCell id="l4_grounding_box" value="&lt;b&gt;Spatial Grounding &amp; Anti-Hallucination&lt;/b&gt;&lt;br/&gt;&lt;font color='#581c87' style='font-size:11px'&gt;• Grad-CAM &amp; Cross-attention saliency maps&lt;br/&gt;• Bounding-box &amp; segmentation mask grounding&lt;br/&gt;• Rule-based physical plausibility validator&lt;br/&gt;• Calibrated uncertainty &amp; 'Cannot Determine' logic&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c084fc;strokeWidth=1.5;fontColor=#3b0764;fontSize=11;align=left;spacingLeft=10;shadow=1;" vertex="1" parent="layer4_group">
+          <mxGeometry x="1180" y="45" width="350" height="160" as="geometry" />
+        </mxCell>
+
+
+        <!-- ================= LAYER 5: DATA, STORAGE & EXTERNAL APIS ================= -->
+        <mxCell id="layer5_group" value="5. Geospatial Data Sources, Vector Stores &amp; Computing Infrastructure" style="swimlane;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#d97706;strokeWidth=2;fontColor=#92400e;fontStyle=1;fontSize=13;startSize=30;rounded=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="890" width="1560" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_apis" value="&lt;b&gt;Satellite Catalogs &amp; APIs&lt;/b&gt;&lt;br/&gt;&lt;font color='#92400e' style='font-size:11px'&gt;• Copernicus Data Space Ecosystem&lt;br/&gt;• Google Earth Engine (GEE)&lt;br/&gt;• USGS Landsat 8/9 STAC APIs&lt;br/&gt;• AWS Open Data (Sentinel-2 L2A)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#f59e0b;strokeWidth=1.5;fontColor=#78350f;fontSize=11;align=center;shadow=1;" vertex="1" parent="layer5_group">
+          <mxGeometry x="30" y="40" width="270" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_vector" value="&lt;b&gt;Vector &amp; Spatial Database&lt;/b&gt;&lt;br/&gt;&lt;font color='#92400e' style='font-size:11px'&gt;• PostgreSQL 15 + PostGIS (Geo-shapes)&lt;br/&gt;• pgvector (High-dim CLIP/ViT Embeddings)&lt;br/&gt;• Historical VQA index &amp; query cache&lt;br/&gt;• Spatial indices (R-Tree / GIST)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#f59e0b;strokeWidth=1.5;fontColor=#78350f;fontSize=11;align=center;shadow=1;" vertex="1" parent="layer5_group">
+          <mxGeometry x="380" y="40" width="290" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_blob" value="&lt;b&gt;Cloud Object Storage&lt;/b&gt;&lt;br/&gt;&lt;font color='#92400e' style='font-size:11px'&gt;• AWS S3 / MinIO Cloud Buckets&lt;br/&gt;• Cloud-Optimized GeoTIFFs (COG)&lt;br/&gt;• Cached raw bands &amp; metadata&lt;br/&gt;• Pre-computed NDVI / index rasters&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#f59e0b;strokeWidth=1.5;fontColor=#78350f;fontSize=11;align=center;shadow=1;" vertex="1" parent="layer5_group">
+          <mxGeometry x="750" y="40" width="270" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l5_geolibs" value="&lt;b&gt;Geospatial Processing Engine&lt;/b&gt;&lt;br/&gt;&lt;font color='#92400e' style='font-size:11px'&gt;• GDAL / Rasterio / GeoPandas&lt;br/&gt;• Shapely &amp; PyProj (Reprojection)&lt;br/&gt;• NumPy &amp; CuPy (Raster arithmetic)&lt;br/&gt;• Cloud Masking (SCL / QA60 bands)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#f59e0b;strokeWidth=1.5;fontColor=#78350f;fontSize=11;align=center;shadow=1;" vertex="1" parent="layer5_group">
+          <mxGeometry x="1100" y="40" width="290" height="110" as="geometry" />
+        </mxCell>
+
+
+        <!-- ================= INTER-LAYER DATA FLOW CONNECTORS ================= -->
+
+        <!-- Client to Gateway -->
+        <mxCell id="flow_user_to_input" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;" edge="1" parent="1" source="l1_user" target="l1_nl_input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_input_to_gw" value="REST / WS Request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="l1_nl_input" target="l2_gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway to Queue & Security -->
+        <mxCell id="flow_gw_to_queue" value="Async Job Dispatch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.5;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="l2_gateway" target="l2_queue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_queue_to_sec" value="Guardrail Filter" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=1.5;fontColor=#334155;fontSize=10;" edge="1" parent="1" source="l2_queue" target="l2_security">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Gateway/Queue to Layer 3 Agents -->
+        <mxCell id="flow_gw_to_agent1" value="Plan Request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#059669;strokeWidth=2;fontColor=#065f46;fontSize=10;" edge="1" parent="1" source="l2_gateway" target="l3_agent1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="380" />
+              <mxPoint x="205" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Agent-to-Agent Coordination (Horizontal Chain) -->
+        <mxCell id="flow_a1_to_a2" value="Spatial/Time Targets" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#065f46;fontSize=10;" edge="1" parent="1" source="l3_agent1" target="l3_agent2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_a2_to_a3" value="Scene STAC Metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#065f46;fontSize=10;" edge="1" parent="1" source="l3_agent2" target="l3_agent3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_a3_to_a4" value="Context &amp; Rasters" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#065f46;fontSize=10;" edge="1" parent="1" source="l3_agent3" target="l3_agent4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_a4_to_a5" value="Analytical Findings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#10b981;strokeWidth=1.8;fontColor=#065f46;fontSize=10;" edge="1" parent="1" source="l3_agent4" target="l3_agent5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Agent 2 to External Data Sources & Processing -->
+        <mxCell id="flow_a2_to_apis" value="Search &amp; Download" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontColor=#92400e;fontSize=10;dashed=1;" edge="1" parent="1" source="l3_agent2" target="l5_apis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="615" />
+              <mxPoint x="205" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Agent 3 to Vector DB -->
+        <mxCell id="flow_a3_to_vector" value="Vector Similarity Search" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontColor=#92400e;fontSize=10;dashed=1;" edge="1" parent="1" source="l3_agent3" target="l5_vector">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="815" y="615" />
+              <mxPoint x="565" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Agent 4 to Geo Processing & Storage -->
+        <mxCell id="flow_a4_to_storage" value="Fetch COG Rasters" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontColor=#92400e;fontSize=10;dashed=1;" edge="1" parent="1" source="l3_agent4" target="l5_blob">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="615" />
+              <mxPoint x="925" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow_a4_to_geolibs" value="NumPy / GDAL Compute" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=1.5;fontColor=#92400e;fontSize=10;dashed=1;" edge="1" parent="1" source="l3_agent4" target="l5_geolibs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="615" />
+              <mxPoint x="1285" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Layer 4 Interactions: Agent 4 / Agent 5 to VLM Core -->
+        <mxCell id="flow_spectral_to_temporal" value="Multi-date Embeddings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333ea;strokeWidth=1.8;fontColor=#581c87;fontSize=10;" edge="1" parent="1" source="l4_spectral_box" target="l4_temporal_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_temporal_to_qformer" value="Temporal Difference Tokens" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333ea;strokeWidth=1.8;fontColor=#581c87;fontSize=10;" edge="1" parent="1" source="l4_temporal_box" target="l4_qformer_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_qformer_to_grounding" value="Multi-modal Attention" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333ea;strokeWidth=1.8;fontColor=#581c87;fontSize=10;" edge="1" parent="1" source="l4_qformer_box" target="l4_grounding_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_vlm_to_a5" value="Grounded Tokens &amp; Heatmaps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7e22ce;strokeWidth=2;fontColor=#581c87;fontSize=10;" edge="1" parent="1" source="l4_grounding_box" target="l3_agent5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="615" />
+              <mxPoint x="1415" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Final Response Delivery back up to Presentation Layer -->
+        <mxCell id="flow_a5_to_report" value="Render Report &amp; Visuals" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontColor=#0369a1;fontSize=10;" edge="1" parent="1" source="l3_agent5" target="l1_report_view">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="380" />
+              <mxPoint x="1450" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="flow_report_to_change" value="Overlay Masks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;" edge="1" parent="1" source="l1_report_view" target="l1_change_vis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="flow_change_to_mapbox" value="Sync Raster" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=1.5;" edge="1" parent="1" source="l1_change_vis" target="l1_mapbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ARCHITECTURE LEGEND & KEY METRICS ================= -->
+        <mxCell id="legend_box" value="Architecture Legend &amp; Technical Specifications" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#94a3b8;strokeWidth=1.5;fontColor=#1e293b;fontStyle=1;fontSize=11;startSize=25;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1080" width="1560" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg1" value="UI / Presentation" style="rounded=1;fillColor=#f0f9ff;strokeColor=#0284c7;fontColor=#0369a1;fontStyle=1;fontSize=10;align=center;" vertex="1" parent="legend_box">
+          <mxGeometry x="30" y="35" width="130" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg2" value="Gateway &amp; Routing" style="rounded=1;fillColor=#f8fafc;strokeColor=#64748b;fontColor=#334155;fontStyle=1;fontSize=10;align=center;" vertex="1" parent="legend_box">
+          <mxGeometry x="180" y="35" width="130" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg3" value="Agent Orchestration" style="rounded=1;fillColor=#ecfdf5;strokeColor=#059669;fontColor=#065f46;fontStyle=1;fontSize=10;align=center;" vertex="1" parent="legend_box">
+          <mxGeometry x="330" y="35" width="140" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg4" value="Temporal &amp; VLM Core" style="rounded=1;fillColor=#faf5ff;strokeColor=#9333ea;fontColor=#581c87;fontStyle=1;fontSize=10;align=center;" vertex="1" parent="legend_box">
+          <mxGeometry x="490" y="35" width="150" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg5" value="Data &amp; Infrastructure" style="rounded=1;fillColor=#fffbeb;strokeColor=#d97706;fontColor=#92400e;fontStyle=1;fontSize=10;align=center;" vertex="1" parent="legend_box">
+          <mxGeometry x="660" y="35" width="140" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leg_note" value="Key Innovation Highlights: 1. Multi-temporal cross-attention filling RS literature void · 2. Spectral-aware 13-band ViT · 3. Hallucination guardrails &amp; spatial grounding · 4. Continuous metric regression (NDVI/km²)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;fontColor=#475569;fontStyle=2;" vertex="1" parent="legend_box">
+          <mxGeometry x="830" y="32" width="710" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
